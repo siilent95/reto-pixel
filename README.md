@@ -68,15 +68,7 @@ que juegue con teclado y en una ventana estrecha.
 
 ## Integrantes y entrega
 
-La base del proyecto recibió asistencia de Codex. Cada integrante registra
-su trabajo y su revisión con su propia cuenta.
-
 - A · Interfaz — Carlos Zuñiga, responsable de interfaz y revisión del flujo.
 - B · Juego — nombre y aportes por confirmar.
 - C · Datos — nombre y aportes por confirmar.
 
-Repositorio privado del equipo: <https://github.com/siilent95/reto-pixel>.
-El docente necesita acceso al repositorio para revisar el historial.
-Preparen el ZIP de entrega desde la copia integrada, con código, recursos,
-esquema y pruebas. Para la demostración, muestren un alias inválido, una
-partida, el historial recuperado y la ejecución de `npm test`.
