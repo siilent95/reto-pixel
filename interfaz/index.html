@@ -70,7 +70,13 @@
       </div>
       <div id="panel-ranking" class="panel ranking">
         <h2 id="titulo-ranking">Clasificación</h2>
-        <p class="detalle">Las cinco mejores partidas</p>
+        <div class="selector-ranking">
+          <label for="tipo-ranking">Ver clasificación</label>
+          <select id="tipo-ranking">
+            <option value="partidas">Top 5 de partidas</option>
+            <option value="alias">Récords por alias</option>
+          </select>
+        </div>
         <p id="estado-ranking" class="mensaje" role="status"></p>
         <ol id="lista-ranking"></ol>
         <button id="actualizar" class="secundario" type="button">Actualizar clasificación</button>

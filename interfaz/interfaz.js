@@ -143,9 +143,7 @@ async function guardar() {
   porId('estado-guardado').textContent = 'Guardando partida…';
   try {
     registro = await (await historial).guardar(partida.resultado());
-    porId('estado-guardado').textContent = registro.guardado
-      ? 'Mejor puntaje guardado.'
-      : `Tu mejor puntaje sigue siendo ${registro.puntaje} puntos.`;
+    porId('estado-guardado').textContent = 'Partida guardada.';
   } catch (error) {
     porId('estado-guardado').textContent = `No se pudo guardar la partida. ${error.message}`;
     porId('reintentar').hidden = false;
@@ -159,12 +157,13 @@ async function guardar() {
 
 async function cargarRanking() {
   const consulta = ++consultaRanking;
+  const porAlias = porId('tipo-ranking').value === 'alias';
   const estado = porId('estado-ranking');
   const lista = porId('lista-ranking');
   estado.textContent = 'Cargando clasificación…';
   lista.replaceChildren();
   try {
-    const filas = await (await historial).clasificacion();
+    const filas = await (await historial).clasificacion({ porAlias });
     if (consulta !== consultaRanking) return;
     estado.textContent = filas.length ? '' : 'Todavía no hay partidas guardadas.';
     for (const [indice, fila] of filas.entries()) {
@@ -199,6 +198,7 @@ porId('ver-ranking').addEventListener('click', () => {
 
 porId('reintentar').addEventListener('click', guardar);
 porId('actualizar').addEventListener('click', cargarRanking);
+porId('tipo-ranking').addEventListener('change', cargarRanking);
 porId('volver').addEventListener('click', () => {
   porId('alias').value = partida.alias;
   abrirInicio();
