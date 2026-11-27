@@ -2,6 +2,8 @@
 
 Reto Pixel es una trivia web de videojuegos para Lenguajes de Programación. Está hecha en JavaScript, HTML y CSS. Cada partida sortea diez preguntas de un banco de veinte, con cinco clásicos de PlayStation 1 y cinco juegos actuales. Cada acierto suma 10 puntos.
 
+![Pantalla principal de Reto Pixel, con el campo de alias y el botón Iniciar partida](docs/pantalla-principal.webp)
+
 ## Ejecutar el proyecto
 
 Necesitas **Node.js 22 o posterior**, conexión a internet y acceso al repositorio. Desde un clon de la rama `main` integrada o desde la carpeta del ZIP extraído, ejecuta:
