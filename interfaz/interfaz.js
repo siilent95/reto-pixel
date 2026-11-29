@@ -75,6 +75,13 @@ function dibujarRonda() {
   porId('enunciado').focus();
 }
 
+function limpiarErrorAlias() {
+  porId('error-alias').textContent = '';
+  porId('alias').removeAttribute('aria-invalid');
+}
+
+porId('alias').addEventListener('input', limpiarErrorAlias);
+
 porId('form-inicio').addEventListener('submit', evento => {
   evento.preventDefault();
   try {
@@ -85,8 +92,7 @@ porId('form-inicio').addEventListener('submit', evento => {
     porId('alias').focus();
     return;
   }
-  porId('error-alias').textContent = '';
-  porId('alias').removeAttribute('aria-invalid');
+  limpiarErrorAlias();
   mostrar('juego');
   dibujarRonda();
 });
