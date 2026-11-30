@@ -97,6 +97,13 @@ porId('form-inicio').addEventListener('submit', evento => {
   dibujarRonda();
 });
 
+porId('opciones').addEventListener('change', () => {
+  if (partida.respuesta) return;
+  const comentario = porId('comentario');
+  comentario.className = 'mensaje';
+  comentario.textContent = '';
+});
+
 porId('form-respuesta').addEventListener('submit', evento => {
   evento.preventDefault();
   if (partida.respuesta) return;
