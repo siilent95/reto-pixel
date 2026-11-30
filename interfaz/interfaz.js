@@ -136,7 +136,10 @@ porId('siguiente').addEventListener('click', () => {
     porId('cierre').classList.remove('solo-ranking');
     porId('titulo-resultado').parentElement.hidden = false;
     porId('puntaje-final').textContent = partida.puntaje;
-    porId('resumen').textContent = `${partida.alias} · ${partida.aciertos} aciertos · ${10 - partida.aciertos} errores`;
+    const errores = partida.respuestas.length - partida.aciertos;
+    const aciertos = partida.aciertos === 1 ? '1 acierto' : `${partida.aciertos} aciertos`;
+    const fallos = errores === 1 ? '1 error' : `${errores} errores`;
+    porId('resumen').textContent = `${partida.alias} · ${aciertos} · ${fallos}`;
     mostrar('cierre');
     porId('titulo-resultado').focus();
     porId('lista-ranking').replaceChildren();
