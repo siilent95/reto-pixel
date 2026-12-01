@@ -177,6 +177,7 @@ async function cargarRanking() {
   const estado = porId('estado-ranking');
   const lista = porId('lista-ranking');
   estado.textContent = 'Cargando clasificación…';
+  lista.setAttribute('aria-busy', 'true');
   lista.replaceChildren();
   try {
     const filas = await (await historial).clasificacion({ porAlias });
@@ -196,6 +197,8 @@ async function cargarRanking() {
     }
   } catch (error) {
     if (consulta === consultaRanking) estado.textContent = `No se pudo cargar la clasificación. ${error.message}`;
+  } finally {
+    if (consulta === consultaRanking) lista.removeAttribute('aria-busy');
   }
 }
 
