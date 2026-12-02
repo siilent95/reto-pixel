@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101425">
+  <title>Reto Pixel</title>
+  <link rel="stylesheet" href="/interfaz/estilos.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <script type="module" src="/interfaz/interfaz.js"></script>
+</head>
+<body>
+  <header class="barra marco">
+    <div class="marca"><span class="pixel" aria-hidden="true"></span> Reto Pixel</div>
+    <button id="ver-ranking" class="secundario" type="button">Clasificación</button>
+  </header>
+  <main class="marco">
+    <section id="inicio" class="portada">
+      <div class="portada-texto">
+        <h1 tabindex="-1">Reto<br>Pixel<span aria-hidden="true">.</span></h1>
+        <p class="entrada">Diez preguntas entre dos generaciones.</p>
+        <p class="detalle">De los clásicos de PS1 a los juegos de hoy. Cada partida trae una mezcla nueva.</p>
+        <form id="form-inicio" novalidate>
+          <label for="alias">Tu alias</label>
+          <div class="fila-inicio">
+            <input id="alias" placeholder="Ej. Luna" autocomplete="off" aria-describedby="error-alias">
+            <button class="primario" type="submit">Iniciar partida <span aria-hidden="true">▶</span></button>
+          </div>
+          <p class="mensaje error" id="error-alias" role="alert"></p>
+        </form>
+      </div>
+      <figure class="arte">
+        <img src="/interfaz/assets/portada.webp" width="960" height="960" alt="Caja de Reto Pixel y disco iridiscente, con una pista que conecta un paisaje poligonal y una ciudad moderna">
+      </figure>
+    </section>
+
+    <section id="juego" class="juego" hidden aria-labelledby="enunciado">
+      <div class="hud">
+        <p id="ronda"></p>
+        <p class="hud-puntos"><strong id="puntos">0</strong> pts</p>
+      </div>
+      <div id="progreso" class="progreso" aria-label="Progreso de la partida"></div>
+      <div class="panel">
+        <p id="categoria" class="categoria"></p>
+        <h2 id="enunciado" tabindex="-1"></h2>
+        <form id="form-respuesta" novalidate>
+          <fieldset id="opciones" class="opciones" aria-labelledby="enunciado"></fieldset>
+          <div class="acciones">
+            <p id="comentario" class="mensaje" role="status"></p>
+            <button id="confirmar" class="primario" type="submit">Confirmar respuesta</button>
+            <button id="siguiente" class="primario" type="button" hidden>Siguiente pregunta</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section id="cierre" class="cierre" hidden>
+      <div class="panel resultado">
+        <h2 id="titulo-resultado" tabindex="-1">Resultado</h2>
+        <p class="numero"><strong id="puntaje-final"></strong><span> / 100</span></p>
+        <p id="resumen"></p>
+        <p id="estado-guardado" class="mensaje" role="status"></p>
+        <div class="acciones-finales">
+          <button id="reintentar" class="secundario" type="button" hidden>Reintentar guardado</button>
+          <button id="volver" class="primario" type="button">Volver a jugar</button>
+          <button id="inicio-sin-alias" class="secundario" type="button">Ir al inicio</button>
+        </div>
+      </div>
+      <div id="panel-ranking" class="panel ranking">
+        <h2 id="titulo-ranking">Clasificación</h2>
+        <div class="selector-ranking">
+          <label for="tipo-ranking">Ver clasificación</label>
+          <select id="tipo-ranking">
+            <option value="partidas">Top 5 de partidas</option>
+            <option value="alias">Récords por alias</option>
+          </select>
+        </div>
+        <p id="estado-ranking" class="mensaje" role="status"></p>
+        <ol id="lista-ranking"></ol>
+        <button id="actualizar" class="secundario" type="button">Actualizar clasificación</button>
+      </div>
+    </section>
+  </main>
+  <footer class="marco pie"><span>Reto Pixel</span><span>10 rondas · 100 puntos posibles</span></footer>
+</body>
+</html>
